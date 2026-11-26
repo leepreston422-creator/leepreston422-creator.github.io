@@ -3,13 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>creativeonegames</title>
+<title>Creative One Games</title>
+<meta name="description" content="Creative One Games makes Pigeon Run: Sky Grid and other small, fun mobile games.">
+<link rel="icon" href="img/pigeon-run-icon.png">
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --text: #1b2333;
+    --muted: #5b6578;
+    --accent: #1f7ae0;
+    --line: #e2e7f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10141c;
+      --card: #181e29;
+      --text: #eef2f8;
+      --muted: #a3adbf;
+      --accent: #5aa5ff;
+      --line: #263042;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 40px 0 24px; }
+  header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+  header p { margin: 6px 0 0; color: var(--muted); }
+  .game {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .game img.banner { display: block; width: 100%; height: auto; }
+  .game .body { padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
+  .game img.icon { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  .game h2 { margin: 0 0 4px; font-size: 1.35rem; }
+  .game p { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .links a.plain { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  section h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  section p { margin: 0 0 24px; color: var(--muted); }
+  a { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 0.9rem; }
+</style>
 </head>
-<body style="font-family:sans-serif;max-width:600px;margin:40px auto;padding:0 16px">
-<h1>creativeonegames</h1>
-<h2>Pigeon Run</h2>
-<p>Fly a pigeon through the city sky.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.plee.pigeonrun">Get it on Google Play</a></p>
-<p><a href="https://sites.google.com/view/pigeon-run-privacy-policy/home">Privacy policy</a></p>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Creative One Games</h1>
+    <p>A small independent game studio from Kansas.</p>
+  </header>
+
+  <article class="game">
+    <img class="banner" src="img/pigeon-run-banner.png" alt="Pigeon Run: Sky Grid banner" width="1024" height="500">
+    <div class="body">
+      <img class="icon" src="img/pigeon-run-icon.png" alt="Pigeon Run app icon" width="72" height="72">
+      <div>
+        <h2>Pigeon Run: Sky Grid</h2>
+        <p>Fly a pigeon through the city sky, dodge what's in the way and grab what isn't.</p>
+        <div class="links">
+          <a href="https://play.google.com/store/apps/details?id=com.plee.pigeonrun">Get it on Google Play</a>
+          <a class="plain" href="https://sites.google.com/view/pigeon-run-privacy-policy/home">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section>
+    <h3>Contact</h3>
+    <p>Questions, bug reports or business: <a href="mailto:preston@creativeonegames.com">preston@creativeonegames.com</a></p>
+  </section>
+
+  <footer>
+    &copy; 2026 Creative One LLC. Creative One Games is a studio of Creative One LLC.
+  </footer>
+</div>
 </body>
 </html>
