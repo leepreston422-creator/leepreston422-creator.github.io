@@ -4,98 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creative One Games</title>
-<meta name="description" content="Creative One Games makes Pigeon Run: Sky Grid and other small, fun mobile games.">
-<link rel="icon" href="img/pigeon-run-icon.png">
+<meta name="description" content="Creative One Games is a small independent studio from Kansas. Play Pigeon Run: Sky Grid free on Google Play.">
+<meta name="theme-color" content="#141b45">
+<link rel="canonical" href="https://creativeonegames.com/">
+<link rel="icon" type="image/png" href="img/pigeon-run-icon.png">
+<link rel="preload" href="fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Creative One Games">
+<meta property="og:title" content="Pigeon Run: Sky Grid, by Creative One Games">
+<meta property="og:description" content="Swipe through the sky, dodge what's coming and grab the coins. Free on Google Play.">
+<meta property="og:url" content="https://creativeonegames.com/">
+<meta property="og:image" content="https://creativeonegames.com/img/pigeon-run-banner.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+  @font-face {
+    font-family: "Lilita One";
+    src: url("fonts/LilitaOne-Regular.ttf") format("truetype");
+    font-display: swap;
+  }
+
+  /* Layout: key art first, then a playable 3x3 sky grid, then pictures of the
+     real game. One look only, using the game's own navy, sky, coin and scarf. */
   :root {
-    --bg: #f6f8fc;
-    --card: #ffffff;
-    --text: #1b2333;
-    --muted: #5b6578;
-    --accent: #1f7ae0;
-    --line: #e2e7f0;
+    --navy: #141b45;
+    --ink: #1d2650;
+    --sky: #3f9bf2;
+    --pale: #eaf4ff;
+    --coin: #ffc928;
+    --scarf: #e3242f;
+    --white: #ffffff;
+    --soft: #4a5580;
+    --display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #10141c;
-      --card: #181e29;
-      --text: #eef2f8;
-      --muted: #a3adbf;
-      --accent: #5aa5ff;
-      --line: #263042;
-    }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--pale); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 4px solid var(--coin); outline-offset: 3px; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 40px 0 24px; }
-  header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
-  header p { margin: 6px 0 0; color: var(--muted); }
-  .game {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 32px;
-  }
-  .game img.banner { display: block; width: 100%; height: auto; }
-  .game .body { padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
-  .game img.icon { width: 72px; height: 72px; border-radius: 16px; flex: none; }
-  .game h2 { margin: 0 0 4px; font-size: 1.35rem; }
-  .game p { margin: 0 0 12px; color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .links a {
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 10px 16px; background: var(--coin); color: var(--navy); font-weight: 700; }
+  .skip:focus { top: 12px; }
+
+  /* Top of the page */
+  .top { background: var(--navy); color: var(--white); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 16px; }
+  .brand { font-family: var(--display); font-size: 1.35rem; text-decoration: none; }
+  .bar nav { display: flex; gap: 4px; margin-right: -10px; }
+  .bar nav a { padding: 10px; font-weight: 600; text-decoration: none; }
+  .bar nav a:hover { color: var(--coin); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 48px; padding-block: 40px 88px; }
+  .hero-text { display: grid; justify-items: start; gap: 20px; }
+  .hero h1 { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.25rem); }
+  .hero p { max-width: 34em; color: #d5dffb; font-size: 1.15rem; }
+  .hero .small { font-size: 0.95rem; }
+  .art { border: 5px solid var(--white); border-radius: 20px; }
+
+  .play {
     display: inline-block;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
+    padding: 14px 24px 15px;
+    border-radius: 14px;
+    background: var(--coin);
+    color: var(--navy);
+    box-shadow: 0 5px 0 #b87900;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    line-height: 1.2;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
   }
-  .links a.plain { background: transparent; color: var(--accent); border: 1px solid var(--line); }
-  section h3 { margin: 0 0 6px; font-size: 1.1rem; }
-  section p { margin: 0 0 24px; color: var(--muted); }
-  a { color: var(--accent); }
-  footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  .play:hover { background: #ffd75c; }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 #b87900; }
+
+  /* The playable grid */
+  .try { background: var(--sky); color: var(--navy); }
+  .try-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: center; gap: 56px; padding-block: 72px; }
+  .try-text { display: grid; gap: 16px; max-width: 32em; font-size: 1.15rem; font-weight: 500; }
+  .score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 3.5rem; }
+  .score strong { font-family: var(--display); font-size: 2rem; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; border-radius: 24px; background: var(--navy); }
+  .cell { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 14px; background: #2b3a7d; cursor: pointer; overflow: hidden; touch-action: manipulation; }
+  .cell:hover { background: #374a9b; }
+  .cell.coin::before { content: ""; width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffe27a 0 34%, #e89a0c 36% 46%, var(--coin) 48%); }
+  .cell.block::before { content: ""; width: 78%; height: 40%; border: 4px solid var(--white); border-radius: 6px; background: repeating-linear-gradient(90deg, var(--scarf) 0 14px, var(--white) 14px 28px); }
+  .cell img { width: 100%; height: 100%; }
+  .cell.hop img { animation: hop 0.22s ease-out; }
+  @keyframes hop { from { transform: scale(0.78); } to { transform: scale(1); } }
+
+  /* Pictures from the game */
+  .band { padding-block: 80px; }
+  .intro { display: grid; gap: 12px; max-width: 38em; margin-bottom: 36px; }
+  .intro p { color: var(--soft); font-size: 1.1rem; }
+  .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .shots li { display: grid; align-content: start; gap: 6px; }
+  .shots img { width: 100%; margin-bottom: 10px; border-radius: 20px; }
+  .shots h3 { font-size: 1.4rem; }
+  .shots p { color: var(--soft); }
+
+  .maps { background: var(--white); }
+  .map-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; margin: 0; padding: 0; list-style: none; }
+  .map-list img { width: 100%; margin-bottom: 10px; border-radius: 14px; }
+  .map-list h3 { font-size: 1.25rem; }
+  .map-list p { color: var(--soft); }
+
+  /* Studio and contact */
+  .studio { background: var(--coin); color: var(--navy); }
+  .studio-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; padding-block: 72px; }
+  .studio-in > div { display: grid; align-content: start; justify-items: start; gap: 14px; font-size: 1.1rem; }
+  .mail { font-family: var(--display); font-size: clamp(1.15rem, 0.9rem + 1.1vw, 1.5rem); overflow-wrap: anywhere; text-underline-offset: 5px; }
+
+  footer { background: var(--navy); color: #d5dffb; font-size: 0.95rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 28px; }
+  footer a:hover { color: var(--coin); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 20px 56px; }
+    .hero .art { order: -1; }
+    .try-in, .studio-in { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 56px; }
+    .board { max-width: 400px; }
+    .band { padding-block: 56px; }
+    .shots, .map-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .shots, .map-list { gap: 24px 14px; }
+    .shots p, .map-list p { font-size: 0.97rem; line-height: 1.45; }
+    .bar nav { margin-left: -10px; }
+    .play { width: 100%; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cell.hop img { animation: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Creative One Games</h1>
-    <p>A small independent game studio from Kansas.</p>
-  </header>
+<a class="skip" href="#main">Skip to the main page</a>
 
-  <article class="game">
-    <img class="banner" src="img/pigeon-run-banner.png" alt="Pigeon Run: Sky Grid banner" width="1024" height="500">
-    <div class="body">
-      <img class="icon" src="img/pigeon-run-icon.png" alt="Pigeon Run app icon" width="72" height="72">
-      <div>
-        <h2>Pigeon Run: Sky Grid</h2>
-        <p>Fly a pigeon through the city sky, dodge what's in the way and grab what isn't.</p>
-        <div class="links">
-          <a href="https://play.google.com/store/apps/details?id=com.plee.pigeonrun">Get it on Google Play</a>
-          <a class="plain" href="https://sites.google.com/view/pigeon-run-privacy-policy/home">Privacy policy</a>
+<div class="top">
+  <header class="wrap bar">
+    <a class="brand" href="/">Creative One Games</a>
+    <nav aria-label="Main">
+      <a href="#game">The game</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="hero-text">
+      <h1 id="title">One brave pigeon. One very busy sky.</h1>
+      <p>In Pigeon Run: Sky Grid, you swipe between nine spots in the sky. Dodge what's coming, grab the coins and stay ahead of the hawk.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.plee.pigeonrun">Get it on Google Play</a>
+      <p class="small">Free to play. Contains ads.</p>
+    </div>
+    <img class="art" src="img/pigeon-run-banner.jpg" width="1024" height="500" alt="Pigeon Run: a pigeon in goggles and a red scarf flies down a city street with a hawk behind it" fetchpriority="high">
+  </section>
+</div>
+
+<main id="main">
+  <section class="try" aria-labelledby="try-title">
+    <div class="wrap try-in">
+      <div class="try-text">
+        <h2 id="try-title">Try the sky grid</h2>
+        <p>Tap a spot to fly there, or use your arrow keys after choosing one. Get the coins and stay away from the striped barriers.</p>
+        <div class="score">
+          <strong>Coins: <span id="coins">0</span></strong>
+          <span id="status" role="status">Find the first coin.</span>
         </div>
       </div>
+      <div class="board" id="board" role="group" aria-label="Sky grid with nine spots"></div>
+      <noscript><p>Turn on JavaScript to try the sky grid.</p></noscript>
     </div>
-  </article>
-
-  <section>
-    <h3>Contact</h3>
-    <p>Questions, bug reports or business: <a href="mailto:preston@creativeonegames.com">preston@creativeonegames.com</a></p>
   </section>
 
-  <footer>
-    &copy; 2026 Creative One LLC. Creative One Games is a studio of Creative One LLC.
-  </footer>
-</div>
+  <section class="band" id="game" aria-labelledby="game-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="game-title">Every run is a race down the street</h2>
+        <p>Planes, drones and crows fly at you. Power-ups help you fly farther.</p>
+      </div>
+      <ul class="shots">
+        <li>
+          <img src="img/sky-rocket.jpg" width="540" height="1174" loading="lazy" alt="The pigeon uses a Sky Rocket on a colorful street">
+          <h3>Sky Rocket</h3>
+          <p>Fly high over everything.</p>
+        </li>
+        <li>
+          <img src="img/turbo-wings.jpg" width="540" height="1174" loading="lazy" alt="The pigeon uses Turbo Wings on a neon street at night">
+          <h3>Turbo Wings</h3>
+          <p>Smash through anything in your way.</p>
+        </li>
+        <li>
+          <img src="img/magnet.jpg" width="540" height="1174" loading="lazy" alt="The pigeon uses a Magnet on an orange street">
+          <h3>Magnet</h3>
+          <p>Coins fly straight to you.</p>
+        </li>
+        <li>
+          <img src="img/crows.jpg" width="540" height="1174" loading="lazy" alt="Crows fly close behind the pigeon">
+          <h3>Crows</h3>
+          <p>Watch out when they swoop down.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band maps" aria-labelledby="maps-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="maps-title">Pick a city to fly through</h2>
+        <p>Start in Downtown, then unlock more maps. Here are six of them.</p>
+      </div>
+      <ul class="map-list">
+        <li><img src="img/map-downtown.jpg" width="720" height="327" loading="lazy" alt="Downtown map"><h3>Downtown</h3><p>Where every pigeon starts</p></li>
+        <li><img src="img/map-seaside.jpg" width="720" height="327" loading="lazy" alt="Seaside map"><h3>Seaside</h3><p>Palm trees by the sea</p></li>
+        <li><img src="img/map-snow-town.jpg" width="720" height="327" loading="lazy" alt="Snow Town map"><h3>Snow Town</h3><p>Snowy streets and pines</p></li>
+        <li><img src="img/map-desert.jpg" width="720" height="327" loading="lazy" alt="Desert map"><h3>Desert</h3><p>Sandstone streets at sunset</p></li>
+        <li><img src="img/map-autumn-park.jpg" width="720" height="327" loading="lazy" alt="Autumn Park map"><h3>Autumn Park</h3><p>Red brick and falling leaves</p></li>
+        <li><img src="img/map-candy-town.jpg" width="720" height="327" loading="lazy" alt="Candy Town map"><h3>Candy Town</h3><p>Sweet enough to eat</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="studio" id="contact">
+    <div class="wrap studio-in">
+      <div>
+        <h2>Made in Kansas</h2>
+        <p>Creative One Games is a small independent game studio from Kansas. Pigeon Run: Sky Grid is our first game on Google Play.</p>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <p>Found a bug? Tell us which phone you have and what happened. You can also email us with questions or about business.</p>
+        <a class="mail" href="mailto:preston@creativeonegames.com">preston@creativeonegames.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Creative One LLC. Creative One Games is a studio of Creative One LLC.</span>
+    <a href="https://sites.google.com/view/pigeon-run-privacy-policy/home">Pigeon Run privacy policy</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var names = ["top left", "top middle", "top right", "middle left", "center", "middle right", "bottom left", "bottom middle", "bottom right"];
+  var board = document.getElementById("board");
+  var coinsText = document.getElementById("coins");
+  var statusText = document.getElementById("status");
+  var cells = [];
+  var bird = 4, coin = 2, blocks = [0], coins = 0;
+
+  var pigeon = document.createElement("img");
+  pigeon.src = "img/pigeon-run-icon.png";
+  pigeon.alt = "";
+  pigeon.width = 256;
+  pigeon.height = 256;
+
+  function pick(taken) {
+    var free = [];
+    for (var i = 0; i < 9; i++) if (taken.indexOf(i) < 0) free.push(i);
+    return free[Math.floor(Math.random() * free.length)];
+  }
+
+  function draw() {
+    cells.forEach(function (cell, i) {
+      var isBlock = blocks.indexOf(i) >= 0;
+      cell.className = "cell" + (i === coin ? " coin" : "") + (isBlock ? " block" : "");
+      cell.setAttribute("aria-label", names[i] + (i === bird ? ", pigeon" : i === coin ? ", coin" : isBlock ? ", barrier" : ", empty"));
+    });
+    cells[bird].appendChild(pigeon);
+    coinsText.textContent = coins;
+  }
+
+  function deal() {
+    blocks = [];
+    coin = pick([bird]);
+    var count = coins >= 5 ? 3 : 2;
+    while (blocks.length < count) blocks.push(pick([bird, coin].concat(blocks)));
+  }
+
+  function fly(to) {
+    if (to === bird) return;
+    if (blocks.indexOf(to) >= 0) {
+      statusText.textContent = "Bonk! You got " + coins + (coins === 1 ? " coin." : " coins.") + " Try again.";
+      bird = to;
+      coins = 0;
+      deal();
+    } else if (to === coin) {
+      bird = to;
+      coins++;
+      statusText.textContent = coins === 1 ? "Nice! Find the next coin." : "Got it! Keep going.";
+      deal();
+    } else {
+      bird = to;
+      statusText.textContent = "Safe. Now get the coin.";
+    }
+    draw();
+    void cells[bird].offsetWidth;
+    cells[bird].classList.add("hop");
+  }
+
+  names.forEach(function (name, i) {
+    var cell = document.createElement("button");
+    cell.type = "button";
+    cell.id = "sky-" + i;
+    cell.addEventListener("click", function () { fly(i); });
+    board.appendChild(cell);
+    cells.push(cell);
+  });
+
+  board.addEventListener("keydown", function (e) {
+    var col = bird % 3, row = Math.floor(bird / 3);
+    if (e.key === "ArrowLeft") col--;
+    else if (e.key === "ArrowRight") col++;
+    else if (e.key === "ArrowUp") row--;
+    else if (e.key === "ArrowDown") row++;
+    else return;
+    e.preventDefault();
+    if (col < 0 || col > 2 || row < 0 || row > 2) return;
+    fly(row * 3 + col);
+    cells[bird].focus();
+  });
+
+  draw();
+})();
+</script>
 </body>
 </html>
